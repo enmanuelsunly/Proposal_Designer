@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude
+.claude/
+
+# Salesforce
+salesforce/.sf/
+salesforce/.sfdx/
+salesforce/node_modules/
+
+# Large original files (tracked via LFS or kept local)
+# PEI Residential Proposal.pdf
