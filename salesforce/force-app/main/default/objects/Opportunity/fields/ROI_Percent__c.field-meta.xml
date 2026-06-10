@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ROI_Percent__c</fullName>
+    <label>ROI (%)</label>
+    <type>Percent</type>
+    <precision>5</precision>
+    <scale>1</scale>
+    <required>false</required>
+    <externalId>false</externalId>
+    <description>Return on investment percentage for the solar system</description>
+</CustomField>

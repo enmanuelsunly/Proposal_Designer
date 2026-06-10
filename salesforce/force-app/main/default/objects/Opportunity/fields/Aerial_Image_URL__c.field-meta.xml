@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aerial_Image_URL__c</fullName>
+    <label>Aerial Image URL</label>
+    <type>Url</type>
+    <required>false</required>
+    <externalId>false</externalId>
+    <description>URL to the aerial/design image. Can be a Salesforce File URL or external link.</description>
+</CustomField>

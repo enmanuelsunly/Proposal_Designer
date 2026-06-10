@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Gross_Cost__c</fullName>
+    <label>Gross System Cost</label>
+    <type>Currency</type>
+    <precision>10</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <externalId>false</externalId>
+    <description>Total system cost before incentives</description>
+</CustomField>

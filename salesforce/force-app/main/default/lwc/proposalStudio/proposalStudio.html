@@ -1,0 +1,111 @@
+<template>
+    <!-- ═══ HEADER BAR ═══ -->
+    <div class="studio-header">
+        <div class="header-left">
+            <lightning-icon icon-name="custom:custom57" size="small" class="header-icon"></lightning-icon>
+            <div class="header-info">
+                <h2 class="header-title">{opportunityName}</h2>
+                <span class="header-subtitle">{accountName} &bull; {territory}</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <template if:true={proposalStatus}>
+                <lightning-badge label={proposalStatus} class={statusBadgeClass}></lightning-badge>
+            </template>
+            <template if:true={proposalDate}>
+                <span class="header-date">Last generated: {formattedDate}</span>
+            </template>
+            <lightning-button-group>
+                <lightning-button
+                    label="Mark as Sent"
+                    variant="neutral"
+                    icon-name="utility:email"
+                    onclick={handleMarkSent}
+                    disabled={isSentDisabled}>
+                </lightning-button>
+                <lightning-button
+                    label="Refresh Data"
+                    variant="neutral"
+                    icon-name="utility:refresh"
+                    onclick={handleRefreshData}>
+                </lightning-button>
+            </lightning-button-group>
+        </div>
+    </div>
+
+    <!-- ═══ STUDIO IFRAME ═══ -->
+    <div class="studio-container">
+        <template if:true={isLoading}>
+            <div class="loading-overlay">
+                <lightning-spinner alternative-text="Loading Proposal Studio..." size="large"></lightning-spinner>
+                <p class="loading-text">Loading Proposal Studio...</p>
+            </div>
+        </template>
+        <iframe
+            src={studioUrl}
+            class="studio-iframe"
+            sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"
+            title="Sunly Proposal Studio"
+            onload={handleIframeLoad}>
+        </iframe>
+    </div>
+
+    <!-- ═══ PROPOSAL HISTORY ═══ -->
+    <template if:true={hasProposalFiles}>
+        <div class="history-section">
+            <div class="history-header">
+                <h3 class="history-title">
+                    <lightning-icon icon-name="utility:file" size="x-small" class="history-icon"></lightning-icon>
+                    Proposal History
+                </h3>
+            </div>
+            <div class="history-list">
+                <template for:each={proposalFiles} for:item="file">
+                    <div key={file.documentId} class="history-item">
+                        <div class="history-item-info">
+                            <lightning-icon
+                                icon-name={file.iconName}
+                                size="x-small"
+                                class="file-icon">
+                            </lightning-icon>
+                            <div class="file-details">
+                                <span class="file-name">{file.title}</span>
+                                <span class="file-meta">{file.formattedDate} &bull; {file.formattedSize}</span>
+                            </div>
+                        </div>
+                        <div class="history-item-actions">
+                            <template if:true={file.isPdf}>
+                                <lightning-button-icon
+                                    icon-name="utility:preview"
+                                    alternative-text="Preview"
+                                    title="Preview"
+                                    onclick={handlePreviewFile}
+                                    data-id={file.documentId}
+                                    variant="bare">
+                                </lightning-button-icon>
+                            </template>
+                            <lightning-button-icon
+                                icon-name="utility:download"
+                                alternative-text="Download"
+                                title="Download"
+                                onclick={handleDownloadFile}
+                                data-id={file.versionId}
+                                variant="bare">
+                            </lightning-button-icon>
+                            <template if:true={file.isJson}>
+                                <lightning-button-icon
+                                    icon-name="utility:redo"
+                                    alternative-text="Restore this version"
+                                    title="Restore this version"
+                                    onclick={handleRestoreProject}
+                                    data-id={file.versionId}
+                                    variant="bare">
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>
